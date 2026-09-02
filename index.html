@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vamshi Krishna Macha - AI Engineer specializing in Agentic AI, Multimodal Intelligence, and RAG orchestration.">
+    <title>Vamshi Krishna Macha | AI Architect</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           AGENT 1: COLOR SPACE & HIG CONSTRAINTS
+           ========================================= */
+        :root {
+            --bg-black: #000000;
+            --bg-gray: #1D1D1F;
+            --text-silver: #F5F5F7;
+            --text-muted: #86868B;
+            --apple-spring: cubic-bezier(0.32, 0.72, 0, 1);
+            --glass-bg: rgba(29, 29, 31, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-silver);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Ambient background mesh */
+        .ambient-mesh {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(29, 29, 31, 0.8) 0%, rgba(0, 0, 0, 1) 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            font-size: 1.1rem;
+        }
+
+        /* =========================================
+           AGENT 2 & 1: HERO TYPOGRAPHY & PHYSICS
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10vw;
+            position: relative;
+        }
+
+        .hero h1 {
+            /* Dynamic clamp for massive, tight-kerning impact */
+            font-size: clamp(3.5rem, 8vw, 8rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            transform: translateY(0);
+            will-change: transform, opacity; /* Hardware acceleration hint */
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            color: var(--text-muted);
+            max-width: 800px;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           AGENT 3: SIGNAL-DRIVEN BENTO GRID
+           ========================================= */
+        .section-container {
+            padding: 10vh 10vw;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .bento-card {
+            background: var(--bg-gray);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.4s var(--apple-spring), background 0.4s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-8px);
+            background: rgba(45, 45, 48, 0.8);
+        }
+
+        .bento-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .bento-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-pill {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        /* =========================================
+           AGENT 2: INTERSECTION OBSERVER LOGIC
+           ========================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s var(--apple-spring);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Architecture visualization section */
+        .arch-diagram {
+            font-family: monospace;
+            background: var(--bg-gray);
+            padding: 2rem;
+            border-radius: 16px;
+            color: var(--text-muted);
+            white-space: pre;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-mesh"></div>
+
+    <nav>
+        <div class="logo">VAMSHI KRISHNA MACHA</div>
+        <div class="links">
+            <span class="tech-pill">AI Engineer @ AiSPRY</span>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero-section">
+        <h1 id="hero-title">Architecting<br>Autonomous AI.</h1>
+        <p id="hero-subtitle">End-to-end engineering specializing in Agentic Workflows, Multimodal Intelligence, and hyperscale RAG orchestration. Moving beyond single-model pipelines.</p>
+    </header>
+
+    <main>
+        <section class="section-container">
+            <h2 class="section-title reveal">Production Architectures</h2>
+            
+            <div class="bento-grid">
+                <div class="bento-card reveal">
+                    <h3>Agentic AI Evaluation</h3>
+                    <p>Engineered autonomous reasoning benchmarks and adversarial task design. Achieved ~1e-12 NRMSE on reference validation by systematically eliminating exploitable solution shortcuts.</p>
+                    <div class="tech-stack">
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">pytest</span>
+                        <span class="tech-pill">Docker</span>
+                        <span class="tech-pill">CI/CD</span>
+                    </div>
+                </div>
+
+                <div class="bento-card reveal" style="transition-delay: 0.1s;">
+                    <h3>RegressionNet</h3>
+                    <p>Built an end-to-end agentic regression-testing system via sandboxed execution. Improved pooled Regression Detection Rate (RDR) from 61.1% to 100%, detecting 36/36 edge cases.</p>
+                    <div class="tech-stack">
+                        <span class="tech-pill">Agentic Automation</span>
+                        <span class="tech-pill">Mutation Testing</span>
+                    </div>
+                </div>
+
+                <div class="bento-card reveal" style="transition-delay: 0.2s;">
+                    <h3>Hyperscale Vision Intelligence</h3>
+                    <p>Architected a distributed Wagon Vision platform for North Western Indian Railways. Optimized asynchronous task orchestration for autonomous damage assessment.</p>
+                    <div class="tech-stack">
+                        <span class="tech-pill">YOLO</span>
+                        <span class="tech-pill">Flask</span>
+                        <span class="tech-pill">Redis</span>
+                        <span class="tech-pill">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-container">
+            <h2 class="section-title reveal">Graph-of-Thoughts Paradigm</h2>
+            <div class="arch-diagram reveal">
+              USER QUESTION
+                    │
+       ┌────────────┼────────────┐
+       ↓            ↓            ↓
+   REASONING     ANALYSIS     DEEP DIVE
+    MODEL         MODEL         MODEL
+       │            │            │
+       └────────────┼────────────┘
+                    ↓
+              JUDGE / LLM
+                    │
+          ┌─────────┼─────────┐
+          ↓         ↓         ↓
+       COMPARE   VALIDATE   RESOLVE
+                    │
+                    ↓
+              FINAL ANSWER
+            </div>
+            <p class="reveal" style="margin-top: 2rem; color: var(--text-muted); font-size: 1.1rem; max-width: 800px;">
+                Sequential model execution creates bottlenecks. By leveraging Python and `asyncio`, independent model calls run concurrently. The engineering challenge is no longer about choosing a model, but designing intelligent orchestration around multiple specialized agents.
+            </p>
+        </section>
+    </main>
+
+    <script>
+        /* =========================================
+           AGENT 2: PERF-OPTIMIZED JS LOGIC
+           ========================================= */
+        
+        // 1. Hardware-accelerated scroll effect for Hero (GSAP-style logic without the library)
+        const heroTitle = document.getElementById('hero-title');
+        const heroSubtitle = document.getElementById('hero-subtitle');
+        
+        let ticking = false;
+        
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrolled = window.scrollY;
+                    // Fade out and translate down based on scroll depth
+                    const opacity = Math.max(1 - (scrolled / 500), 0);
+                    const yPos = scrolled * 0.3; // Parallax effect
+                    
+                    heroTitle.style.opacity = opacity;
+                    heroTitle.style.transform = `translateY(${yPos}px)`;
+                    
+                    heroSubtitle.style.opacity = Math.max(1 - (scrolled / 400), 0);
+                    heroSubtitle.style.transform = `translateY(${yPos * 0.8}px)`;
+                    
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true }); // Passive listener for better scrolling performance
+
+        // 2. Intersection Observer for bottom-up staggered reveals
+        const revealOptions = {
+            threshold: 0.15, // Trigger when 15% of element is visible
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                
+                // Add active class to trigger CSS transition
+                entry.target.classList.add('active');
+                
+                // Unobserve after revealing to save resources
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        document.querySelectorAll('.reveal').forEach(element => {
+            revealObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
