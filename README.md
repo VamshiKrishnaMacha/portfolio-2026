@@ -6,6 +6,31 @@
 </p>
 <p align="center"><a href="#repository-navigation"><img alt="Browse" src="https://img.shields.io/badge/BROWSE-REPOSITORY-0f766e?style=for-the-badge"></a> <a href="https://github.com/VamshiKrishnaMacha/portfolio-2026/issues"><img alt="Issues" src="https://img.shields.io/badge/OPEN-ISSUES-334155?style=for-the-badge"></a></p>
 
+## Technical case study
+
+<p align="center"><img src="docs/technical-capabilities.svg" width="100%" alt="Research Portfolio Framework technical capabilities"></p>
+
+A portfolio landing page for reproducible quantitative research and independent MSc coursework-inspired project demonstrations. The current financial econometrics project combines frequentist volatility models, Bayesian inference and state estimation.
+
+### Implementation evidence
+
+| Technical layer | Evidence |
+|---|---|
+| **Quantitative finance** | ARCH-LM, ARCH/GARCH, Student-t innovations, persistence and volatility forecasting |
+| **Bayesian computation** | Metropolis-Hastings, posterior credible intervals, classical R-hat |
+| **State estimation** | Local-level Kalman filtering and forecast uncertainty |
+| **Research engineering** | Python implementation, dependency manifest, tests and documented limitations |
+
+### Validation and engineering roadmap
+
+Synthetic demonstrations are not market performance or investment recommendations. Course materials and identifiers remain excluded. Tests are present but no fresh pass status is claimed.
+
+### Technical competencies and search keywords
+
+Financial Engineering, Quantitative Finance, Financial Econometrics, Time-Series Analysis, Conditional Heteroskedasticity, ARCH, GARCH, Bayesian Inference, MCMC, Metropolis-Hastings, State-Space Models, Kalman Filter, Risk Modelling, Numerical Computing, Scientific Python, Reproducible Research.
+
+---
+
 ## Featured collection
 
 <a href="MSc-Financial-Engineering/"><img src="MSc-Financial-Engineering/financial-econometrics-volatility/assets/banner.svg" alt="MSc Financial Engineering portfolio project" width="100%"></a>
