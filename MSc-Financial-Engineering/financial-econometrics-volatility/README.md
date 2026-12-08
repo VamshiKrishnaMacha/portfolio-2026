@@ -16,6 +16,33 @@
 
 ---
 
+## From problem to solution
+
+<p align="center"><img src="assets/cinematic-storyboard.svg" width="100%" alt="Model the uncertainty behind returns. — visual explanation of the problem, mechanism and output"></p>
+
+### The problem
+
+Financial return variance is not necessarily constant. Volatility clustering, heavy tails and noisy observations make a static average an incomplete description of uncertainty.
+
+### The solution
+
+This independent MScFE 610 coursework-inspired demo combines ARCH-LM diagnostics, Gaussian and Student-t GARCH estimation, two Metropolis-Hastings chains, and a scalar Kalman filter. It uses synthetic data by default and reports uncertainty rather than trading profits.
+
+### Understand the mechanism
+
+| Stage | Implementation and interpretation |
+|---|---|
+| **Frequentist estimation** | Conditional variance, likelihood comparisons, AIC, persistence and shock half-life. |
+| **Bayesian computation** | Two chains, posterior means, credible intervals and classical R-hat. |
+| **State-space estimation** | Process/measurement variance, recursive updates and five-step observation variance. |
+| **Validation** | Synthetic data and analytic illustrations; verify convergence, optimizer status and out-of-sample forecasting before applying to markets. |
+
+<p align="center"><a href="analysis.py"><img alt="Python implementation" src="https://img.shields.io/badge/Python%20implementation-0f766e?style=for-the-badge"></a> <a href="test_analysis.py"><img alt="Unit tests" src="https://img.shields.io/badge/Unit%20tests-315ca8?style=for-the-badge"></a> <a href="#reproduce"><img alt="Reproduce" src="https://img.shields.io/badge/Reproduce-334155?style=for-the-badge"></a></p>
+
+*Illustrative curves are mathematical examples, not market backtests or investment results. Restricted university materials remain excluded.*
+
+---
+
 ## Research objective
 
 Financial returns often exhibit volatility clustering, heavy tails and time-varying uncertainty. This project explores how conditional variance models and recursive state estimation can characterize those patterns through a reproducible Python workflow.
