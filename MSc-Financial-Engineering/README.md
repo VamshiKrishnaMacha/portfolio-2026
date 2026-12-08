@@ -17,6 +17,25 @@ A growing collection of independent, AI-assisted portfolio implementations inspi
 | :---: | :---: | :---: |
 | Published portfolio project | Modelling stages in current project | Course represented |
 
+## A visual research journey
+
+<a href="financial-econometrics-volatility/"><img src="financial-econometrics-volatility/assets/cinematic-storyboard.svg" width="100%" alt="Financial uncertainty to conditional variance and latent-state inference"></a>
+
+### Research question to computation
+
+| Question | Current project method |
+|---|---|
+| Does volatility change across time? | ARCH-LM and squared-return autocorrelation |
+| How persistent is uncertainty? | Gaussian and Student-t GARCH |
+| How uncertain are the parameters? | Bayesian MCMC and posterior intervals |
+| How should noisy measurements update estimates? | Kalman filtering and forecast variance |
+
+[Open the case study](financial-econometrics-volatility/) · [Inspect Python source](financial-econometrics-volatility/analysis.py) · [Model dynamics charts](financial-econometrics-volatility/assets/model-dynamics.svg)
+
+The collection contains one independent portfolio adaptation at present; additional MSc modules will be added when their public projects are ready. The visual is conceptual and no restricted course data or assessments are published.
+
+---
+
 ## Featured project · 01
 
 <a href="financial-econometrics-volatility/"><img src="financial-econometrics-volatility/assets/banner.svg" alt="Volatility and State-Space Modelling project" width="100%"></a>
