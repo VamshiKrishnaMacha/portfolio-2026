@@ -31,6 +31,18 @@ Financial Engineering, Quantitative Finance, Financial Econometrics, Time-Series
 
 ---
 
+## Research cinema
+
+<a href="MSc-Financial-Engineering/financial-econometrics-volatility/"><img src="MSc-Financial-Engineering/financial-econometrics-volatility/assets/cinematic-storyboard.svg" alt="Financial econometrics: uncertainty, conditional variance and state estimation" width="100%"></a>
+
+**Start with the question, then inspect the mathematics.** This collection brings together independent master's coursework-inspired implementations, with intuitive visual explanations, technical evidence, equations and reproducibility instructions.
+
+[Explore the MSc collection](MSc-Financial-Engineering/) · [Open the financial econometrics case study](MSc-Financial-Engineering/financial-econometrics-volatility/) · [Publishing design system](https://github.com/VamshiKrishnaMacha/VamshiKrishnaMacha/tree/main/docs/design-system)
+
+Only the currently published project is shown; new projects will be added individually when available.
+
+---
+
 ## Featured collection
 
 <a href="MSc-Financial-Engineering/"><img src="MSc-Financial-Engineering/financial-econometrics-volatility/assets/banner.svg" alt="MSc Financial Engineering portfolio project" width="100%"></a>
