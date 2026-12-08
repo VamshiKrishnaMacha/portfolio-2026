@@ -131,6 +131,27 @@ $$
 
 The five-step observation forecast variance is $C_T+5W+V$.
 
+## Quantitative research evidence
+
+| Analytical capability | Implementation evidence | Interpretation |
+|---|---|---|
+| Conditional heteroskedasticity | Engle ARCH-LM, squared-return autocorrelation, ARCH(1) | Diagnose dependence in conditional second moments |
+| Heavy-tailed volatility estimation | Gaussian and Student-t GARCH(1,1), maximum likelihood, AIC | Compare parametric innovation distributions and persistence |
+| Risk dynamics | Unconditional variance, annualized volatility, shock half-life | Characterize mean reversion under covariance stationarity |
+| Bayesian computation | Two random-walk Metropolis-Hastings chains, log posterior, Numba JIT | Estimate parameter uncertainty and posterior credible intervals |
+| Convergence diagnostics | Between/within-chain variance and classical Gelman-Rubin R-hat | Screen for mixing issues; does not guarantee convergence |
+| State-space inference | Scalar local-level Kalman recursion and observation forecast variance | Update latent state estimates under process and measurement noise |
+
+**Technical keywords:** Financial Econometrics · Quantitative Risk Modelling · Stochastic Processes · Conditional Volatility · Maximum Likelihood Estimation · Student-t Innovations · Time-Series Analysis · Bayesian Inference · Markov Chain Monte Carlo · Metropolis-Hastings · Posterior Credible Intervals · Gelman-Rubin Diagnostics · State-Space Models · Kalman Filtering · Numerical Optimization · Scientific Computing · Reproducible Research.
+
+### Research extension plan — not implemented
+
+- Walk-forward validation and out-of-sample variance forecast comparison using QLIKE or suitable loss functions.
+- Posterior effective sample size and rank-normalized split R-hat, alongside trace plots and sensitivity analysis.
+- Financial data provenance, trading-calendar alignment and residual diagnostic checks.
+
+No market-return benchmark or investment strategy backtest is claimed. The existing simulation and tests are educational portfolio artifacts.
+
 ## Technical stack
 
 | Layer | Tools |
