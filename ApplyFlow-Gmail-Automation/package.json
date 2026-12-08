@@ -1,0 +1,13 @@
+{
+  "name": "applyflow-gmail-automation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node app.mjs",
+    "test": "node --test engine.test.mjs"
+  }
+}

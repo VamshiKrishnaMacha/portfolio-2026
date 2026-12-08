@@ -1,0 +1,6 @@
+.local/
+node_modules/
+.env
+credentials.json
+token.json
+*.pdf

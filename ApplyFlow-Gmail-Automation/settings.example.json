@@ -1,0 +1,22 @@
+{
+  "name": "Demo Candidate",
+  "roles": [
+    "AI Engineer",
+    "Data Engineer"
+  ],
+  "skills": [
+    "Python",
+    "SQL",
+    "Docker",
+    "machine learning"
+  ],
+  "threshold": 75,
+  "trustedSenders": [
+    "careers@example.com",
+    "data@example.com"
+  ],
+  "dailyLimit": 3,
+  "autoSend": false,
+  "live": false,
+  "resumePath": "resume.pdf"
+}

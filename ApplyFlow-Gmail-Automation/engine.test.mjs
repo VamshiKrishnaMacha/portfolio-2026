@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {classify,gate,draft,demoMail,demoProfile} from './engine.mjs';
+const now=1700000000000;
+const mail=demoMail(now),jobs=mail.map(m=>classify(m,demoProfile));
+test('strong match',()=>{assert.equal(jobs[0].score,100);assert.ok(jobs[0].eligible);});
+test('threshold boundary',()=>{assert.equal(jobs[1].score,75);assert.ok(jobs[1].eligible);});
+test('no-reply blocked',()=>assert.equal(jobs[2].eligible,false));
+test('fee scam blocked',()=>assert.equal(jobs[3].eligible,false));
+test('untrusted sender blocked',()=>assert.ok(gate(jobs[4],jobs,demoProfile,now)));
+test('trusted sender allowed',()=>assert.equal(gate(jobs[0],jobs,demoProfile,now),''));
+test('duplicate blocked',()=>assert.ok(gate({...jobs[0],id:'copy'},[{...jobs[0],status:'sent',attemptedAt:now}],demoProfile,now)));
+test('cooldown blocked',()=>assert.ok(gate({...jobs[0],thread:'other',subject:'Other role'},[{...jobs[0],status:'uncertain',attemptedAt:now}],demoProfile,now)));
+test('daily cap',()=>assert.ok(gate(jobs[1],[{status:'sent',sender:'x@x.com',thread:'x',subject:'x',attemptedAt:now}],{...demoProfile,dailyLimit:1},now)));
+test('old message blocked',()=>assert.ok(gate({...jobs[0],received:now-8*86400000},jobs,demoProfile,now)));
+test('reply-to mismatch',()=>assert.equal(classify({...mail[0],replyTo:'fraud@example.com'},demoProfile).eligible,false));
+test('grounded application',()=>assert.ok(draft(jobs[0],demoProfile).includes('python, sql, docker, machine learning')));
